@@ -60,6 +60,12 @@ return [
             'report' => false,
         ],
 
+        'videos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/videos'),
+            'url' => '/storage/videos',
+            'throw' => true,
+        ],
     ],
 
     /*

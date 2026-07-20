@@ -21,6 +21,7 @@ return new class extends Migration
                 ->restrictOnDelete();
             $table->string('status')->default('queued');
             $table->unsignedBigInteger('views_count')->default(0);
+            $table->string('source_path')->nullable();
             $table->timestamps();
         });
     }

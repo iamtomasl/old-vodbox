@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\VideoStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -16,9 +17,11 @@ class Video extends Model
         'category_id',
         'status',
         'views_count',
+        'source_path',
     ];
 
     protected $casts = [
+        'status' => VideoStatus::class,
         'views_count' => 'integer',
     ];
 
