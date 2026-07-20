@@ -15,6 +15,22 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             App\Http\Middleware\SetLocale::class,
         ]);
+
+        $middleware->redirectGuestsTo(function (Request $request) {
+            if ($request->is('admin/*') || $request->is('admin')) {
+                return route('admin.login', ['locale' => app()->getLocale()]);
+            }
+
+            return route('login', ['locale' => app()->getLocale()]);
+        });
+
+        $middleware->redirectUsersTo(function (Request $request) {
+            if ($request->is('admin/*') || $request->is('admin')) {
+                return route('admin.dashboard', ['locale' => app()->getLocale()]);
+            }
+
+            return route('home', ['locale' => app()->getLocale()]);
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

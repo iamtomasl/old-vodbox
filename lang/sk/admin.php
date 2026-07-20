@@ -1,0 +1,11 @@
+<?php
+
+return [
+    'auth' => [
+        'login_title' => 'Prihlásenie administrátora',
+        'email' => 'E-mail',
+        'password' => 'Heslo',
+        'remember_me' => 'Zapamätať si ma',
+        'submit' => 'Prihlásiť sa',
+    ],
+];
