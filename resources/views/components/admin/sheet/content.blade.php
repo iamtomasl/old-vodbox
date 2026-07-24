@@ -19,50 +19,53 @@
     };
 @endphp
 
-<div x-teleport="body" x-show="open" x-trap="open" x-cloak>
-    <div
-        data-slot="sheet-overlay"
-        @click="open = false"
-        x-show="open"
-        x-transition:enter="transition-opacity duration-150"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition-opacity duration-150"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
-        class="fixed inset-0 z-50 bg-black/80"
-    ></div>
+<template x-teleport="body">
+    <div x-show="open" x-cloak>
+        <div
+            data-slot="sheet-overlay"
+            @click="open = false"
+            x-show="open"
+            x-transition:enter="transition-opacity duration-150"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-150"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 z-50 bg-black/80"
+        ></div>
 
-    <div
-        data-slot="sheet-content"
-        role="dialog"
-        aria-modal="true"
-        :aria-labelledby="$id('sheet-title')"
-        :aria-describedby="$id('sheet-description')"
-        @keydown.escape.window="open = false"
-        x-show="open"
-        x-transition:enter="transition duration-200 ease-in-out"
-        x-transition:enter-start="opacity-0 {{ $enterStartTransform }}"
-        x-transition:enter-end="opacity-100 translate-x-0 translate-y-0"
-        x-transition:leave="transition duration-200 ease-in-out"
-        x-transition:leave-start="opacity-100 translate-x-0 translate-y-0"
-        x-transition:leave-end="opacity-0 {{ $enterStartTransform }}"
-        {{ $attributes->merge(['class' => "fixed z-50 flex flex-col bg-popover bg-clip-padding text-xs/relaxed text-popover-foreground shadow-lg {$positionClasses}"]) }}
-    >
-        {{ $slot }}
+        <div
+            data-slot="sheet-content"
+            role="dialog"
+            aria-modal="true"
+            :aria-labelledby="$id('sheet-title')"
+            :aria-describedby="$id('sheet-description')"
+            x-trap="open"
+            @keydown.escape.window="open = false"
+            x-show="open"
+            x-transition:enter="transition duration-200 ease-in-out"
+            x-transition:enter-start="opacity-0 {{ $enterStartTransform }}"
+            x-transition:enter-end="opacity-100 translate-x-0 translate-y-0"
+            x-transition:leave="transition duration-200 ease-in-out"
+            x-transition:leave-start="opacity-100 translate-x-0 translate-y-0"
+            x-transition:leave-end="opacity-0 {{ $enterStartTransform }}"
+            {{ $attributes->merge(['class' => "fixed z-50 flex flex-col bg-popover bg-clip-padding text-xs/relaxed text-popover-foreground shadow-lg {$positionClasses}"]) }}
+        >
+            {{ $slot }}
 
-        @if ($showCloseButton)
-            <x-admin.button
-                data-slot="sheet-close"
-                variant="ghost"
-                size="icon-sm"
-                type="button"
-                class="absolute top-4 right-4"
-                @click="open = false"
-            >
-                <x-lucide-x />
-                <span class="sr-only">{{ __('common.close') }}</span>
-            </x-admin.button>
-        @endif
+            @if ($showCloseButton)
+                <x-admin.button
+                    data-slot="sheet-close"
+                    variant="ghost"
+                    size="icon-sm"
+                    type="button"
+                    class="absolute top-4 right-4"
+                    @click="open = false"
+                >
+                    <x-lucide-x />
+                    <span class="sr-only">{{ __('common.close') }}</span>
+                </x-admin.button>
+            @endif
+        </div>
     </div>
-</div>
+</template>
