@@ -6,5 +6,5 @@
     @mouseleave="open = false"
     @focusin="open = true"
     @focusout="open = false"
-    class="inline-flex"
+    {{ $attributes->merge(['class' => 'inline-flex']) }}
 >{{ $slot }}</span>
