@@ -59,6 +59,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('locationchange', () => {
     Alpine.store('nav').currentPath = window.location.pathname;
+    Alpine.store('sidebar').mobileOpen = false;
 });
 
 Alpine.start();
