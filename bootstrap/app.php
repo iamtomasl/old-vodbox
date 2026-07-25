@@ -31,6 +31,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return route('home', ['locale' => app()->getLocale()]);
         });
+
+        $middleware->encryptCookies(except: [
+            'sidebar_state',
+            'dark_mode',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
