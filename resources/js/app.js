@@ -11,6 +11,10 @@ Alpine.plugin(focus);
 history.replaceState({ ...(history.state ?? {}), __ajax: true }, '');
 
 document.addEventListener('alpine:init', () => {
+    Alpine.store('nav', {
+        currentPath: window.location.pathname,
+    });
+
     Alpine.store('sidebar', {
         collapsed: window.__sidebarCollapsed ?? false,
         mobileOpen: false,
@@ -24,6 +28,16 @@ document.addEventListener('alpine:init', () => {
             this.mobileOpen = !this.mobileOpen;
         },
     });
+
+    Alpine.store('theme', {
+        dark: window.__darkMode ?? false,
+
+        toggle() {
+            this.dark = !this.dark;
+            document.documentElement.classList.toggle('dark', this.dark);
+            document.cookie = `dark_mode=${this.dark ? 'dark' : 'light'}; path=/; max-age=${60 * 60 * 24 * 365}`;
+        },
+    });
 });
 
 document.addEventListener('keydown', (event) => {
@@ -31,6 +45,20 @@ document.addEventListener('keydown', (event) => {
         event.preventDefault();
         Alpine.store('sidebar').toggle();
     }
+});
+
+const originalPushState = history.pushState;
+history.pushState = function (...args) {
+    originalPushState.apply(history, args);
+    window.dispatchEvent(new Event('locationchange'));
+};
+
+window.addEventListener('popstate', () => {
+    window.dispatchEvent(new Event('locationchange'));
+});
+
+window.addEventListener('locationchange', () => {
+    Alpine.store('nav').currentPath = window.location.pathname;
 });
 
 Alpine.start();
