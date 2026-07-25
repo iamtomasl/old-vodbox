@@ -7,5 +7,10 @@ return [
         'password' => 'Heslo',
         'remember_me' => 'Zapamätať si ma',
         'submit' => 'Prihlásiť sa',
+        'logout' => 'Odhlásiť sa',
+    ],
+    'nav' => [
+        'dashboard' => 'Dashboard',
+        'platform' => 'Platforma',
     ],
 ];

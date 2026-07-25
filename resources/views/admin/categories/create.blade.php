@@ -1,0 +1,43 @@
+<x-admin.layout.app :title="__('category.create_title')">
+    <x-admin.card class="max-w-xl">
+        <x-admin.card.header class="border-b pt-(--card-spacing)">
+            <x-admin.card.title>{{ __('category.create_title') }}</x-admin.card.title>
+        </x-admin.card.header>
+
+        <x-admin.card.content>
+            <form
+                method="POST"
+                action="{{ route('admin.categories.store', ['locale' => app()->getLocale()]) }}"
+                x-target.push="main-content"
+                class="space-y-4"
+            >
+                @csrf
+
+                <x-admin.field>
+                    <x-admin.field.label for="name">{{ __('category.name') }}</x-admin.field.label>
+                    <x-admin.input
+                        type="text"
+                        name="name"
+                        id="name"
+                        value="{{ old('name', '') }}"
+                        required
+                        autofocus
+                    />
+                </x-admin.field>
+
+                <div class="flex justify-end gap-2">
+                    <x-admin.button
+                        variant="outline"
+                        :href="route('admin.categories.index', ['locale' => app()->getLocale()])"
+                        x-target.push="main-content"
+                    >
+                        {{ __('common.cancel') }}
+                    </x-admin.button>
+                    <x-admin.button type="submit">
+                        {{ __('common.create') }}
+                    </x-admin.button>
+                </div>
+            </form>
+        </x-admin.card.content>
+    </x-admin.card>
+</x-admin.layout.app>

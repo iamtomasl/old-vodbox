@@ -19,6 +19,8 @@ Route::domain('{locale}.' . config('app.domain'))
                     return view('admin.dashboard');
                 })->name('dashboard');
 
+                Route::resource('categories', Admin\CategoryController::class)->except(['show']);
+
                 Route::post('/logout', [Admin\Auth\LoginController::class, 'destroy'])->name('logout');
             });
         });
