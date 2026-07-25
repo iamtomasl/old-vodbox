@@ -32,6 +32,7 @@
                                     :size="$action->isIconButton() ? 'icon-sm' : 'sm'"
                                     :href="$action->getUrl()"
                                     aria-label="{{ $action->getLabel() }}"
+                                    x-target.push="main-content"
                                 >
                                     @if ($action->getIcon())
                                         <x-dynamic-component :component="$action->getIcon()" data-icon="inline-start" />
@@ -44,8 +45,9 @@
                                 <form
                                     method="POST"
                                     action="{{ $action->getUrl() }}"
+                                    x-target.push="main-content"
                                     @if ($action->isConfirmationRequired())
-                                        onsubmit="return confirm('{{ addslashes($action->getConfirmationMessage()) }}')"
+                                        @ajax:before="confirm('{{ addslashes($action->getConfirmationMessage()) }}') || $event.preventDefault()"
                                     @endif
                                 >
                                     @csrf
@@ -124,6 +126,7 @@
                                                     :size="$action->isIconButton() ? 'icon-sm' : 'sm'"
                                                     :href="$action->getUrl($row)"
                                                     aria-label="{{ $action->getLabel() }}"
+                                                    x-target.push="main-content"
                                                 >
                                                     @if ($action->getIcon())
                                                         <x-dynamic-component :component="$action->getIcon()" data-icon="inline-start" />
@@ -136,8 +139,9 @@
                                                 <form
                                                     method="POST"
                                                     action="{{ $action->getUrl($row) }}"
+                                                    x-target.push="main-content"
                                                     @if ($action->isConfirmationRequired())
-                                                        onsubmit="return confirm('{{ addslashes($action->getConfirmationMessage()) }}')"
+                                                        @ajax:before="confirm('{{ addslashes($action->getConfirmationMessage()) }}') || $event.preventDefault()"
                                                     @endif
                                                 >
                                                     @csrf
