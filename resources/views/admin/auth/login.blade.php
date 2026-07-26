@@ -12,7 +12,7 @@
                 </x-admin.alert>
             @endif
 
-            <form method="POST" action="{{ route('admin.login.store', ['locale' => app()->getLocale()]) }}" class="space-y-4">
+            <form method="POST" action="{{ route('admin.login.store') }}" class="space-y-4">
                 @csrf
 
                 <x-admin.field>

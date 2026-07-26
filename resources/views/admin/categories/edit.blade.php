@@ -7,7 +7,7 @@
         <x-admin.card.content>
             <form
                 method="POST"
-                action="{{ route('admin.categories.update', ['locale' => app()->getLocale(), 'category' => $category]) }}"
+                action="{{ route('admin.categories.update', ['category' => $category]) }}"
                 x-target.push="main-content"
                 class="space-y-4"
             >
@@ -35,7 +35,7 @@
                 <div class="flex justify-end gap-2">
                     <x-admin.button
                         variant="outline"
-                        :href="route('admin.categories.index', ['locale' => app()->getLocale()])"
+                        :href="route('admin.categories.index')"
                         x-target.push="main-content"
                     >
                         {{ __('common.cancel') }}

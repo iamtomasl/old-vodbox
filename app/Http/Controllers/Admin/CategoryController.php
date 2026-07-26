@@ -32,14 +32,14 @@ class CategoryController extends Controller
                     ->variant('primary')
                     ->label(__('common.create'))
                     ->icon('lucide-plus')
-                    ->url(route('admin.categories.create', ['locale' => app()->getLocale()])),
+                    ->url(route('admin.categories.create')),
             ])
             ->recordActions([
                 Action::make('edit')
                     ->label(__('common.edit'))
                     ->icon('lucide-pencil')
                     ->iconButton()
-                    ->url(fn ($category) => route('admin.categories.edit', ['locale' => app()->getLocale(), 'category' => $category])),
+                    ->url(fn ($category) => route('admin.categories.edit', ['category' => $category])),
 
                 Action::make('delete')
                     ->label(__('common.delete'))
@@ -47,7 +47,7 @@ class CategoryController extends Controller
                     ->iconButton()
                     ->variant('destructive')
                     ->method('DELETE')
-                    ->url(fn ($category) => route('admin.categories.destroy', ['locale' => app()->getLocale(), 'category' => $category]))
+                    ->url(fn ($category) => route('admin.categories.destroy', ['category' => $category]))
                     ->requiresConfirmation(__('category.confirm_delete')),
             ])
             ->heading(__('category.plural'))
@@ -60,40 +60,40 @@ class CategoryController extends Controller
         return view('admin.categories.index', compact('datatable'));
     }
 
-    public function create(CreateRequest $request, string $locale): View
+    public function create(CreateRequest $request): View
     {
         return view('admin.categories.create');
     }
 
-    public function store(StoreRequest $request, string $locale): RedirectResponse
+    public function store(StoreRequest $request): RedirectResponse
     {
         Category::create($request->validated());
 
         return redirect()
-            ->route('admin.categories.index', ['locale' => $locale])
+            ->route('admin.categories.index')
             ->with('success', __('category.created'));
     }
 
-    public function edit(EditRequest $request, string $locale, Category $category): View
+    public function edit(EditRequest $request, Category $category): View
     {
         return view('admin.categories.edit', compact('category'));
     }
 
-    public function update(UpdateRequest $request, string $locale, Category $category): RedirectResponse
+    public function update(UpdateRequest $request, Category $category): RedirectResponse
     {
         $category->update($request->validated());
 
         return redirect()
-            ->route('admin.categories.index', ['locale' => $locale])
+            ->route('admin.categories.index')
             ->with('success', __('category.updated'));
     }
 
-    public function destroy(DestroyRequest $request, string $locale, Category $category): RedirectResponse
+    public function destroy(DestroyRequest $request, Category $category): RedirectResponse
     {
         $category->delete();
 
         return redirect()
-            ->route('admin.categories.index', ['locale' => $locale])
+            ->route('admin.categories.index')
             ->with('success', __('category.deleted'));
     }
 }

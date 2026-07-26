@@ -18,18 +18,18 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo(function (Request $request) {
             if ($request->is('admin/*') || $request->is('admin')) {
-                return route('admin.login', ['locale' => app()->getLocale()]);
+                return route('admin.login');
             }
 
-            return route('login', ['locale' => app()->getLocale()]);
+            return route('login');
         });
 
         $middleware->redirectUsersTo(function (Request $request) {
             if ($request->is('admin/*') || $request->is('admin')) {
-                return route('admin.dashboard', ['locale' => app()->getLocale()]);
+                return route('admin.dashboard');
             }
 
-            return route('home', ['locale' => app()->getLocale()]);
+            return route('home');
         });
 
         $middleware->encryptCookies(except: [

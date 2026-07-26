@@ -15,10 +15,11 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->route('locale');
+        $locale = $request->cookie('locale');
 
-        if (!in_array($locale, config('app.supported_locales'), true)) {
-            $locale = config('app.fallback_locale');
+        if (!$locale || !in_array($locale, config('app.supported_locales'), true)) {
+            $locale = $request->getPreferredLanguage(config('app.supported_locales'))
+                ?? config('app.fallback_locale');
         }
 
         app()->setLocale($locale);

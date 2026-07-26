@@ -50,7 +50,7 @@ class LoginController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(
-            route('admin.dashboard', ['locale' => app()->getLocale()])
+            route('admin.dashboard')
         );
     }
 
@@ -61,6 +61,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login', ['locale' => app()->getLocale()]);
+        return redirect()->route('admin.login');
     }
 }
