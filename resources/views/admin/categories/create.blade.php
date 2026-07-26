@@ -13,16 +13,22 @@
             >
                 @csrf
 
-                <x-admin.field>
+                <x-admin.field
+                    data-invalid="{{ $errors->has('name') ? 'true' : null }}"
+                >
                     <x-admin.field.label for="name">{{ __('category.name') }}</x-admin.field.label>
                     <x-admin.input
                         type="text"
                         name="name"
                         id="name"
                         value="{{ old('name', '') }}"
+                        :aria-invalid="$errors->has('name') ? 'true' : null"
                         required
                         autofocus
                     />
+                    @error('name')
+                        <x-admin.field.error>{{ $message }}</x-admin.field.error>
+                    @enderror
                 </x-admin.field>
 
                 <div class="flex justify-end gap-2">
