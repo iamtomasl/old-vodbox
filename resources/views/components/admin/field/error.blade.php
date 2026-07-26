@@ -1,6 +1,6 @@
-@props(['errors'])
+@props(['errs' => null])
 
-@empty($errors)
+@empty($errs)
     <div
         role="alert"
         data-slot="field-error"
@@ -8,7 +8,7 @@
     >{{ $slot }}</div>
 @else
     <ul class="ml-4 flex list-disc flex-col gap-1">
-        @foreach ($errors as $error)
+        @foreach ($errs as $error)
             <li>{{ $error }}</li>
         @endforeach
     </ul>
