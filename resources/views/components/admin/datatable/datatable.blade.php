@@ -9,7 +9,7 @@
     $heading = $datatable->getHeading();
     $description = $datatable->getDescription();
     $headerActions = collect($datatable->getHeaderActions())->filter->isVisible()->values();
-    $recordActions = collect($datatable->getRecordActions())->filter->isVisible()->values();
+    $recordActions = collect($datatable->getRecordActions());
 @endphp
 
 <x-admin.card id="{{ $id }}" class="py-0! gap-0! has-data-[slot=empty]:py-(--card-spacing)!">
