@@ -19,4 +19,8 @@ return [
     'created' => 'Video bolo nahrané a zaradené na spracovanie.',
     'updated' => 'Video bolo upravené.',
     'deleted' => 'Video bolo zmazané.',
+    'status_queued' => 'Vo fronte',
+    'status_processing' => 'Spracováva sa',
+    'status_ready' => 'Pripravené',
+    'status_failed' => 'Zlyhalo',
 ];

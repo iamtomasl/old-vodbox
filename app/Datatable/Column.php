@@ -10,6 +10,8 @@ abstract class Column
     protected ?string $label = null;
     protected ?Closure $formatStateUsing = null;
     protected bool|Closure $visible = true;
+    protected bool $isBadge = false;
+    protected string|Closure|null $color = null;
 
     public function __construct(protected string $name)
     {
@@ -42,6 +44,21 @@ abstract class Column
         return $this;
     }
 
+    public function badge(bool $condition = true): static
+    {
+        $this->isBadge = $condition;
+        return $this;
+    }
+
+    /**
+     * @param string|Closure(mixed $state): string $color
+     */
+    public function color(string|Closure $color): static
+    {
+        $this->color = $color;
+        return $this;
+    }
+
     public function getName(): string
     {
         return $this->name;
@@ -61,6 +78,25 @@ abstract class Column
         }
 
         return $state;
+    }
+
+    public function getRawState(mixed $record): mixed
+    {
+        return data_get($record, $this->name);
+    }
+
+    public function isBadge(): bool
+    {
+        return $this->isBadge;
+    }
+
+    public function getColor(mixed $record): ?string
+    {
+        if ($this->color instanceof Closure) {
+            return ($this->color)($this->getRawState($record));
+        }
+
+        return $this->color;
     }
 
     public function isVisible(): bool

@@ -111,7 +111,13 @@
                             @foreach ($columns as $column)
                                 <x-admin.table.cell
                                     class="first:pl-(--card-spacing)! last:pr-(--card-spacing)!"
-                                >{{ $column->getState($row) }}</x-admin.table.cell>
+                                >
+                                    @if ($column->isBadge())
+                                        <x-admin.badge :variant="$column->getColor($row)">{{ $column->getState($row) }}</x-admin.badge>
+                                    @else
+                                        {{ $column->getState($row) }}
+                                    @endif
+                                </x-admin.table.cell>
                             @endforeach
 
                             @if ($recordActions->isNotEmpty())

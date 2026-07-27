@@ -33,7 +33,9 @@ class VideoController extends Controller
                 TextColumn::make('category.name')->label(__('category.singular')),
                 TextColumn::make('status')
                     ->label(__('video.status'))
-                    ->formatStateUsing(fn ($state) => $state instanceof VideoStatus ? $state->value : $state),
+                    ->badge()
+                    ->color(fn ($state) => $state->color())
+                    ->formatStateUsing(fn ($state) => $state->label()),
             ])
             ->headerActions([
                 Action::make('create')

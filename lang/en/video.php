@@ -19,4 +19,8 @@ return [
     'created' => 'Video uploaded and queued for processing.',
     'updated' => 'Video updated.',
     'deleted' => 'Video deleted.',
+    'status_queued' => 'Queued',
+    'status_processing' => 'Processing',
+    'status_ready' => 'Ready',
+    'status_failed' => 'Failed',
 ];
