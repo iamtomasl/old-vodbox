@@ -51,9 +51,9 @@
                         :aria-invalid="$errors->has('category_id') ? 'true' : null"
                         required
                     >
-                        <option value="">{{ __('common.select_placeholder') }}</option>
+                        <option value="" class="bg-popover text-popover-foreground">{{ __('common.select_placeholder') }}</option>
                         @foreach ($categories as $category)
-                            <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>
+                            <option value="{{ $category->id }}" class="bg-popover text-popover-foreground" @selected(old('category_id') == $category->id)>
                                 {{ $category->name }}
                             </option>
                         @endforeach
