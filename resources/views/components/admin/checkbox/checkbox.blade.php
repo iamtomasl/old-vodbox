@@ -1,6 +1,7 @@
 @props([
     'id' => null,
     'name' => null,
+    'value' => '1',
     'checked' => false,
     'disabled' => false,
 ])
@@ -10,7 +11,7 @@
         type="checkbox"
         id="{{ $id }}"
         name="{{ $name }}"
-        value="1"
+        value="{{ $value }}"
         @checked($checked)
         @if ($disabled) disabled @endif
         {{ $attributes->merge(['class' => 'peer absolute inset-0 z-10 cursor-pointer opacity-0 disabled:cursor-not-allowed']) }}
