@@ -9,7 +9,7 @@ class LocaleController extends Controller
 {
     public function update(Request $request, string $locale): RedirectResponse
     {
-        return redirect($request->headers->get('referer', route('home')))
+        return redirect($request->headers->get('referer', route('public.home')))
             ->cookie('locale', $locale, 60 * 24 * 365);
     }
 }

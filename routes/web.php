@@ -38,6 +38,10 @@ Route::middleware('guest')->group(function () {
     })->name('login');
 });
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::name('public.')->group(function () {
+    Route::get('/', fn () => view('public.home'))->name('home');
+    Route::get('/categories', fn () => 'Categories index — coming soon')->name('categories.index');
+    Route::get('/categories/{category}', fn () => 'Category show — coming soon')->name('categories.show');
+    Route::get('/videos/{video}', fn () => 'Video show — coming soon')->name('videos.show');
+    Route::get('/search', fn () => 'Search — coming soon')->name('search');
+});

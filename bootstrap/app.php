@@ -30,7 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return route('admin.dashboard');
             }
 
-            return route('home');
+            return route('public.home');
         });
 
         $middleware->encryptCookies(except: [
