@@ -120,6 +120,13 @@
                     </x-admin.alert>
                 @endif
 
+                @if (session('error'))
+                    <x-admin.alert variant="destructive" class="mb-6">
+                        <x-lucide-circle-alert />
+                        <x-admin.alert.description>{{ session('error') }}</x-admin.alert.description>
+                    </x-admin.alert>
+                @endif
+
                 {{ $slot }}
             </main>
         </div>

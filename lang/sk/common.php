@@ -16,4 +16,5 @@ return [
     'create' => 'Vytvoriť',
     'save' => 'Uložiť',
     'toggle_theme' => 'Prepnúť motív',
+    'something_went_wrong' => 'Niečo sa pokazilo. Skúste to prosím znova.',
 ];

@@ -67,7 +67,15 @@ class CategoryController extends Controller
 
     public function store(StoreRequest $request): RedirectResponse
     {
-        Category::create($request->validated());
+        try {
+            Category::create($request->validated());
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()
+                ->withInput()
+                ->with('error', __('common.something_went_wrong'));
+        }
 
         return redirect()
             ->route('admin.categories.index')
@@ -81,7 +89,15 @@ class CategoryController extends Controller
 
     public function update(UpdateRequest $request, Category $category): RedirectResponse
     {
-        $category->update($request->validated());
+        try {
+            $category->update($request->validated());
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()
+                ->withInput()
+                ->with('error', __('common.something_went_wrong'));
+        }
 
         return redirect()
             ->route('admin.categories.index')
@@ -90,7 +106,13 @@ class CategoryController extends Controller
 
     public function destroy(DestroyRequest $request, Category $category): RedirectResponse
     {
-        $category->delete();
+        try {
+            $category->delete();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->with('error', __('common.something_went_wrong'));
+        }
 
         return redirect()
             ->route('admin.categories.index')
