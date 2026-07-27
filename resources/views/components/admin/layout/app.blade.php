@@ -43,6 +43,18 @@
 
                             <x-admin.sidebar.menu.item>
                                 <x-admin.sidebar.menu.button
+                                    :href="route('admin.videos.index')"
+                                    match="/admin/videos"
+                                    tooltip="{{ __('video.plural') }}"
+                                    x-target.push="main-content"
+                                >
+                                    <x-lucide-video />
+                                    <span>{{ __('video.plural') }}</span>
+                                </x-admin.sidebar.menu.button>
+                            </x-admin.sidebar.menu.item>
+
+                            <x-admin.sidebar.menu.item>
+                                <x-admin.sidebar.menu.button
                                     :href="route('admin.categories.index')"
                                     match="/admin/categories"
                                     tooltip="{{ __('category.plural') }}"

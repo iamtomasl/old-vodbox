@@ -21,6 +21,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('people', Admin\PersonController::class)->except(['show']);
 
+        Route::resource('videos', Admin\VideoController::class)->except(['show']);
+        Route::post('/videos/{video}/retry', [Admin\VideoController::class, 'retry'])->name('videos.retry');
+
         Route::post('/logout', [Admin\Auth\LoginController::class, 'destroy'])->name('logout');
     });
 });

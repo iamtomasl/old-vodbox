@@ -17,4 +17,5 @@ return [
     'save' => 'Save',
     'toggle_theme' => 'Toggle theme',
     'something_went_wrong' => 'Something went wrong. Please try again.',
+    'select_placeholder' => '-- Select --',
 ];
