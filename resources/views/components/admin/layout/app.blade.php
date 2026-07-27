@@ -52,6 +52,18 @@
                                     <span>{{ __('category.plural') }}</span>
                                 </x-admin.sidebar.menu.button>
                             </x-admin.sidebar.menu.item>
+
+                            <x-admin.sidebar.menu.item>
+                                <x-admin.sidebar.menu.button
+                                    :href="route('admin.people.index')"
+                                    match="/admin/people"
+                                    tooltip="{{ __('person.plural') }}"
+                                    x-target.push="main-content"
+                                >
+                                    <x-lucide-users />
+                                    <span>{{ __('person.plural') }}</span>
+                                </x-admin.sidebar.menu.button>
+                            </x-admin.sidebar.menu.item>
                         </x-admin.sidebar.menu>
                     </x-admin.sidebar.group.content>
                 </x-admin.sidebar.group>

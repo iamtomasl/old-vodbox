@@ -19,6 +19,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('categories', Admin\CategoryController::class)->except(['show']);
 
+        Route::resource('people', Admin\PersonController::class)->except(['show']);
+
         Route::post('/logout', [Admin\Auth\LoginController::class, 'destroy'])->name('logout');
     });
 });
