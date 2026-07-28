@@ -6,6 +6,7 @@ use App\Enums\VideoStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Video extends Model
@@ -46,6 +47,15 @@ class Video extends Model
     public function getRouteKey(): string
     {
         return $this->getKey() . '-' . $this->slug;
+    }
+
+    public function getHlsUrlAttribute(): ?string
+    {
+        if ($this->status !== VideoStatus::Ready) {
+            return null;
+        }
+
+        return Storage::disk('videos')->url("{$this->id}/hls/master.m3u8");
     }
 
     public function category(): BelongsTo

@@ -1,11 +1,7 @@
 <x-public.layout.app :title="$video->title">
     <div class="grid gap-8 lg:grid-cols-3">
         <div class="lg:col-span-2">
-            <x-public.aspect-ratio ratio="16/9" class="overflow-hidden rounded-2xl bg-muted">
-                <div class="flex h-full w-full items-center justify-center text-muted-foreground">
-                    <x-lucide-film class="size-16" />
-                </div>
-            </x-public.aspect-ratio>
+            <x-public.video-player :video="$video" />
 
             <h1 class="mt-6 text-2xl font-semibold">{{ $video->title }}</h1>
 

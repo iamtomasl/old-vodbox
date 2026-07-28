@@ -20,6 +20,7 @@ return [
     'video' => [
         'people' => 'Featuring',
         'related' => 'Related Videos',
+        'quality_auto' => 'Auto',
     ],
     'people' => [
         'no_videos' => 'No videos featuring this person yet.',

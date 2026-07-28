@@ -2,6 +2,7 @@ import Alpine from 'alpinejs';
 import ajax from '@imacrayon/alpine-ajax';
 import anchor from '@alpinejs/anchor';
 import focus from '@alpinejs/focus';
+import Hls from 'hls.js';
 
 window.Alpine = Alpine;
 Alpine.plugin(ajax);
@@ -38,6 +39,41 @@ document.addEventListener('alpine:init', () => {
             document.cookie = `dark_mode=${this.dark ? 'dark' : 'light'}; path=/; max-age=${60 * 60 * 24 * 365}`;
         },
     });
+
+    Alpine.data('videoPlayer', (src) => ({
+        hls: null,
+        levels: [],
+
+        init() {
+            const video = this.$refs.video;
+
+            if (Hls.isSupported()) {
+                this.hls = new Hls();
+                this.hls.loadSource(src);
+                this.hls.attachMedia(video);
+
+                this.hls.on(Hls.Events.MANIFEST_PARSED, (event, data) => {
+                    this.levels = data.levels.map((level, index) => ({
+                        index,
+                        height: level.height,
+                    }));
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                // Safari has native HLS support, no hls.js needed
+                video.src = src;
+            }
+        },
+
+        setLevel(index) {
+            if (this.hls) {
+                this.hls.currentLevel = Number(index);
+            }
+        },
+
+        destroy() {
+            this.hls?.destroy();
+        },
+    }));
 });
 
 document.addEventListener('keydown', (event) => {

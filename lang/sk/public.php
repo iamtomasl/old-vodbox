@@ -20,6 +20,7 @@ return [
     'video' => [
         'people' => 'Účinkujú',
         'related' => 'Súvisiace videá',
+        'quality_auto' => 'Automaticky',
     ],
     'people' => [
         'no_videos' => 'Táto osoba zatiaľ nemá žiadne videá.',
