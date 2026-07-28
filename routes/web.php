@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
@@ -41,8 +42,8 @@ Route::middleware('guest')->group(function () {
 
 Route::name('public.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/categories', fn () => 'Categories index — coming soon')->name('categories.index');
-    Route::get('/categories/{category}', fn () => 'Category show — coming soon')->name('categories.show');
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
     Route::get('/videos/{video}', fn () => 'Video show — coming soon')->name('videos.show');
     Route::get('/search', fn () => 'Search — coming soon')->name('search');
 });

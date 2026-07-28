@@ -12,4 +12,9 @@ return [
         'see_all' => 'See all',
         'no_videos' => 'No videos available yet.',
     ],
+    'categories' => [
+        'empty' => 'No categories yet.',
+        'no_videos' => 'No videos in this category yet.',
+        'video_count' => '{0} No videos|{1} 1 video|[2,*] :count videos',
+    ],
 ];

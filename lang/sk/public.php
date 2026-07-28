@@ -12,4 +12,9 @@ return [
         'see_all' => 'Zobraziť všetko',
         'no_videos' => 'Zatiaľ nie sú k dispozícii žiadne videá.',
     ],
+    'categories' => [
+        'empty' => 'Zatiaľ žiadne kategórie.',
+        'no_videos' => 'V tejto kategórii zatiaľ nie sú žiadne videá.',
+        'video_count' => '{0} Žiadne videá|{1} 1 video|[2,4] :count videá|[5,*] :count videí',
+    ],
 ];
