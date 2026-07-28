@@ -25,4 +25,13 @@ return [
     'people' => [
         'no_videos' => 'Táto osoba zatiaľ nemá žiadne videá.',
     ],
+    'search' => [
+        'title' => 'Vyhľadávanie',
+        'results_for' => 'Výsledky vyhľadávania pre ":query"',
+        'empty_query' => 'Zadajte niečo do vyhľadávacieho poľa vyššie.',
+        'videos' => 'Videá',
+        'no_videos' => 'Nenašli sa žiadne zodpovedajúce videá.',
+        'people' => 'Osoby',
+        'no_people' => 'Nenašli sa žiadne zodpovedajúce osoby.',
+    ],
 ];

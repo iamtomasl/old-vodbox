@@ -18,4 +18,5 @@ return [
     'toggle_theme' => 'Prepnúť motív',
     'something_went_wrong' => 'Niečo sa pokazilo. Skúste to prosím znova.',
     'select_placeholder' => '-- Vyberte --',
+    'search' => 'Vyhľadávanie',
 ];

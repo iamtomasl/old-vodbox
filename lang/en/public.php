@@ -25,4 +25,13 @@ return [
     'people' => [
         'no_videos' => 'No videos featuring this person yet.',
     ],
+    'search' => [
+        'title' => 'Search',
+        'results_for' => 'Search results for ":query"',
+        'empty_query' => 'Type something in the search box above to get started.',
+        'videos' => 'Videos',
+        'no_videos' => 'No matching videos found.',
+        'people' => 'People',
+        'no_people' => 'No matching people found.',
+    ],
 ];
