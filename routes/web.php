@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\VideoController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -44,6 +45,7 @@ Route::name('public.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
-    Route::get('/videos/{video}', fn () => 'Video show — coming soon')->name('videos.show');
+    Route::get('/videos/{video}', [VideoController::class, 'show'])->name('videos.show');
+    Route::get('/people/{person}', fn () => 'Person show — coming soon')->name('people.show');
     Route::get('/search', fn () => 'Search — coming soon')->name('search');
 });
