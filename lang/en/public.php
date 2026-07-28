@@ -21,4 +21,7 @@ return [
         'people' => 'Featuring',
         'related' => 'Related Videos',
     ],
+    'people' => [
+        'no_videos' => 'No videos featuring this person yet.',
+    ],
 ];

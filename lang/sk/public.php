@@ -21,4 +21,7 @@ return [
         'people' => 'Účinkujú',
         'related' => 'Súvisiace videá',
     ],
+    'people' => [
+        'no_videos' => 'Táto osoba zatiaľ nemá žiadne videá.',
+    ],
 ];
