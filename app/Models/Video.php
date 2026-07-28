@@ -8,9 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
 
 class Video extends Model
 {
+    use Searchable;
+
     protected $fillable = [
         'title',
         'slug',
@@ -47,6 +50,27 @@ class Video extends Model
     public function getRouteKey(): string
     {
         return $this->getKey() . '-' . $this->slug;
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        return $this->status === VideoStatus::Ready;
+    }
+
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'category' => $this->category?->name,
+            'people' => $this->people->pluck('name')->implode(', '),
+        ];
+    }
+
+    public function makeAllSearchableUsing($query)
+    {
+        return $query->with(['category', 'people']);
     }
 
     public function getHlsUrlAttribute(): ?string
