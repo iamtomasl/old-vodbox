@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
 
 class Person extends Model
 {
+    use Searchable;
+
     protected $fillable = [
         'name',
         'slug',
@@ -35,6 +38,15 @@ class Person extends Model
     public function getRouteKey(): string
     {
         return $this->getKey() . '-' . $this->slug;
+    }
+
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'bio' => $this->bio,
+        ];
     }
 
     public function videos(): BelongsToMany
