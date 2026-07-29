@@ -1,7 +1,7 @@
 @props(['video'])
 
 <div
-    x-data="videoPlayer(@js($video->hls_url))"
+    x-data="videoPlayer(@js($video->hls_url), @js(route('public.videos.view', $video)))"
     class="overflow-hidden rounded-2xl bg-black"
 >
     <video x-ref="video" controls playsinline class="aspect-video w-full"></video>

@@ -40,9 +40,10 @@ document.addEventListener('alpine:init', () => {
         },
     });
 
-    Alpine.data('videoPlayer', (src) => ({
+    Alpine.data('videoPlayer', (src, viewUrl) => ({
         hls: null,
         levels: [],
+        viewRecorded: false,
 
         init() {
             const video = this.$refs.video;
@@ -62,6 +63,24 @@ document.addEventListener('alpine:init', () => {
                 // Safari has native HLS support, no hls.js needed
                 video.src = src;
             }
+
+            video.addEventListener('play', () => this.recordView(viewUrl));
+        },
+
+        recordView(viewUrl) {
+            if (this.viewRecorded) {
+                return;
+            }
+
+            this.viewRecorded = true;
+
+            fetch(viewUrl, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    Accept: 'application/json',
+                },
+            });
         },
 
         setLevel(index) {

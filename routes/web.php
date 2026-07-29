@@ -48,6 +48,9 @@ Route::name('public.')->group(function () {
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
     Route::get('/videos/{video}', [VideoController::class, 'show'])->name('videos.show');
+    Route::post('/videos/{video}/view', [VideoController::class, 'recordView'])
+        ->middleware('throttle:30,1')
+        ->name('videos.view');
     Route::get('/people/{person}', [PersonController::class, 'show'])->name('people.show');
     Route::get('/search', SearchController::class)->name('search');
 });
