@@ -13,4 +13,8 @@ return [
         'dashboard' => 'Dashboard',
         'platform' => 'Platforma',
     ],
+    'dashboard' => [
+        'most_viewed' => 'Najsledovanejšie videá',
+        'no_videos' => 'Zatiaľ žiadne videá.',
+    ],
 ];

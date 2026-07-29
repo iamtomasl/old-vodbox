@@ -13,4 +13,8 @@ return [
         'dashboard' => 'Dashboard',
         'platform' => 'Platform',
     ],
+    'dashboard' => [
+        'most_viewed' => 'Most Viewed Videos',
+        'no_videos' => 'No videos yet.',
+    ],
 ];
